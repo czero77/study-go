@@ -3,19 +3,22 @@ package main
 import "fmt"
 
 func main() {
-	const (
-		age        = 20
-		hasAccount = true
-		isBanned   = false
-	)
+	status := 200
 
-	if age < 18 {
-		fmt.Println("Access denied: too young")
-	} else if !hasAccount {
-		fmt.Println("Access denied: no account")
-	} else if isBanned {
-		fmt.Println("Access denied: banned")
-	} else {
-		fmt.Println("Welcome!")
+	switch status {
+	case 200:
+		fmt.Println("OK")
+	case 201:
+		fmt.Println("Created")
+	case 400:
+		fmt.Println("Bad Request")
+	case 401:
+		fmt.Println("Unauthorized")
+	case 404:
+		fmt.Println("Not Found")
+	case 500:
+		fmt.Println("Internal Server Error")
+	default:
+		fmt.Println("Unknown status")
 	}
 }
