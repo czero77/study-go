@@ -3,22 +3,13 @@ package main
 import "fmt"
 
 func main() {
-	status := 200
+	var sum int
 
-	switch status {
-	case 200:
-		fmt.Println("OK")
-	case 201:
-		fmt.Println("Created")
-	case 400:
-		fmt.Println("Bad Request")
-	case 401:
-		fmt.Println("Unauthorized")
-	case 404:
-		fmt.Println("Not Found")
-	case 500:
-		fmt.Println("Internal Server Error")
-	default:
-		fmt.Println("Unknown status")
+	for i := 1; i < 100+1; i++ {
+		if i%2 == 0 {
+			continue
+		}
+		sum += i
 	}
+	fmt.Println("Summary:", sum)
 }
