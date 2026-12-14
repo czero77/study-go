@@ -2,25 +2,19 @@ package main
 
 import (
 	"fmt"
+	"net/http"
 )
 
-func getUserAge(age int) (string, error) {
-	if age < 0 {
-		return "", fmt.Errorf("age cannot be negative")
-	} else if age < 18 {
-		return "Minor", nil
-	}
-	return "Adult", nil
+func helloHandler(w http.ResponseWriter, r *http.Request) {
+	fmt.Fprintln(w, "Hello, Backend!")
 }
 
 func main() {
-	ages := [3]int{-5, 16, 25}
-	for _, age := range ages {
-		status, err := getUserAge(age)
-		if err != nil {
-			fmt.Println(err)
-			continue
-		}
-		fmt.Println(status)
+	http.HandleFunc("/", helloHandler)
+
+	fmt.Println("Server started on :8080")
+	err := http.ListenAndServe(":8080", nil)
+	if err != nil {
+		fmt.Println("Server error:", err)
 	}
 }
