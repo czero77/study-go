@@ -3,13 +3,21 @@ package main
 import "fmt"
 
 func main() {
-	var userIDs [5]int = [5]int{101, 102, 103, 104, 105}
-	fmt.Println(len(userIDs))
-	summ := 0
-	for ind, val := range userIDs {
-		fmt.Printf("%d: %d\n", ind, val)
-		summ += val
+	users := map[int]string{
+		1: "Ivan",
+		2: "Alex",
+		3: "John",
 	}
-	fmt.Println(summ)
-
+	users[4] = "Michael"
+	users[2] = "Peter"
+	delete(users, 3)
+	val, exists := users[5]
+	if exists {
+		fmt.Println(val)
+	} else {
+		fmt.Println("Not found")
+	}
+	for ind, val := range users {
+		fmt.Printf("%d: %s\n", ind, val)
+	}
 }
