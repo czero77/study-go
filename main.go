@@ -1,23 +1,33 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
-func main() {
+func add(a, b int) int {
+	return a + b
+}
+
+func isAdult(age int) bool {
+	return age >= 18
+}
+
+func getUser(id int) (string, bool) {
 	users := map[int]string{
 		1: "Ivan",
 		2: "Alex",
 		3: "John",
 	}
-	users[4] = "Michael"
-	users[2] = "Peter"
-	delete(users, 3)
-	val, exists := users[5]
+	name, exists := users[id]
 	if exists {
-		fmt.Println(val)
-	} else {
-		fmt.Println("Not found")
+		return name, true
 	}
-	for ind, val := range users {
-		fmt.Printf("%d: %s\n", ind, val)
-	}
+	return "", false
+}
+
+func main() {
+	fmt.Println(add(1, 2))
+	fmt.Println(isAdult(18))
+	fmt.Println(getUser(1))
+	fmt.Println(getUser(100))
 }
