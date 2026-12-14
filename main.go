@@ -3,11 +3,13 @@ package main
 import "fmt"
 
 func main() {
-	var tasks []string = []string{"Learn Go", "Learn HTTP", "Learn API"}
-	tasks = append(tasks, "Connect PostgreSQL")
-	fmt.Println(len(tasks))
-	tasks = append(tasks[0:1], tasks[2:]...)
-	for i, task := range tasks {
-		fmt.Printf("%d: %s\n", i, task)
+	var userIDs [5]int = [5]int{101, 102, 103, 104, 105}
+	fmt.Println(len(userIDs))
+	summ := 0
+	for ind, val := range userIDs {
+		fmt.Printf("%d: %d\n", ind, val)
+		summ += val
 	}
+	fmt.Println(summ)
+
 }
