@@ -2,14 +2,10 @@ package main
 
 import (
 	"fmt"
+	"gotest/users"
 )
 
 func main() {
-	score := 100
-	scorePtr := &score
-	if scorePtr != nil {
-		fmt.Println(*scorePtr)
-	}
-	*scorePtr = 150
-	fmt.Println(score)
+	newUser := users.NewUser("Michael", 19)
+	fmt.Println(newUser.Name, newUser.Age)
 }
