@@ -3,13 +3,15 @@ package main
 import "fmt"
 
 func main() {
-	var sum int
-
-	for i := 1; i < 100+1; i++ {
-		if i%2 == 0 {
-			continue
-		}
-		sum += i
+	const maxUsers = 100
+	currentUsers := 75
+	availableSlots := maxUsers - currentUsers
+	fmt.Println("Available slots:", availableSlots)
+	if availableSlots == 0 {
+		fmt.Println("Server is full")
+	} else if availableSlots < 20 {
+		fmt.Println("Server is almost full")
+	} else {
+		fmt.Println("Server has enough capacity")
 	}
-	fmt.Println("Summary:", sum)
 }
